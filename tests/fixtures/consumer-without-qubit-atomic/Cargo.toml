@@ -1,0 +1,8 @@
+[package]
+name = "consumer-without-qubit-atomic"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+qubit-state-machine = { path = "../../..", default-features = false, features = ["standard"] }

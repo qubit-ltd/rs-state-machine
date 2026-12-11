@@ -3,6 +3,7 @@
   "checks": [
     {"name": "no-features", "commands": ["check", "test", "doc"], "defaultFeatures": false, "features": []},
     {"name": "standard-only", "commands": ["check", "test", "doc"], "defaultFeatures": false, "features": ["standard"]},
-    {"name": "fast-only", "commands": ["check", "test", "doc"], "defaultFeatures": false, "features": ["fast"]}
+    {"name": "fast-only", "commands": ["check", "test", "doc"], "defaultFeatures": false, "features": ["fast"]},
+    {"name": "consumer-without-qubit-atomic", "commands": ["doc-test"], "manifestPath": "tests/fixtures/consumer-without-qubit-atomic/Cargo.toml", "defaultFeatures": false, "os": ["linux", "macos", "windows"]}
   ]
 }

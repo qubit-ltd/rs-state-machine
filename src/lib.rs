@@ -64,6 +64,142 @@
 
 #![deny(missing_docs)]
 
+#[cfg(all(doctest, feature = "standard"))]
+#[doc = r#"
+Standard-profile consumer examples. The behavior below is also exercised from
+the included README and user guide when both implementation features are enabled.
+
+```rust
+use qubit_atomic::AtomicRef;
+use qubit_cas::CasExecutor;
+use qubit_state_machine::StateMachine;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+enum JobState { Queued, Running }
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+enum JobEvent { Start }
+
+let executor = CasExecutor::builder().max_attempts(1).no_delay()
+    .build().expect("valid retry settings");
+let machine = StateMachine::builder()
+    .add_states(&[JobState::Queued, JobState::Running])
+    .initial_state(JobState::Queued)
+    .transition(JobState::Queued, JobEvent::Start, JobState::Running)
+    .cas_executor(executor)
+    .build().expect("valid transition table");
+let state = AtomicRef::from_value(JobState::Queued);
+let mut audit = Vec::new();
+
+machine.trigger_with(&state, JobEvent::Start, |old, next| {
+    audit.push((old, next));
+}).expect("start transition commits");
+assert_eq!(*state.load(), JobState::Running);
+assert_eq!(audit, vec![(JobState::Queued, JobState::Running)]);
+assert!(!machine.try_trigger(&state, JobEvent::Start));
+```
+"#]
+mod standard_profile_examples {}
+
+#[cfg(all(doctest, feature = "fast"))]
+#[doc = r#"
+Fast-profile consumer examples.
+
+```rust
+use qubit_fast_cas::{FastCasPolicy, FastCasState};
+use qubit_state_machine::{FastStateMachine, FAST_STATE_MACHINE_DEFAULT_CAS_POLICY};
+
+const QUEUED: u64 = 0;
+const RUNNING: u64 = 1;
+const SUCCEEDED: u64 = 2;
+const FAILED: u64 = 3;
+const START: u64 = 0;
+const COMPLETE: u64 = 1;
+const FAIL: u64 = 2;
+
+let machine = FastStateMachine::builder()
+    .state_count(4)
+    .event_count(3)
+    .initial_state(QUEUED)
+    .terminal_states(&[SUCCEEDED, FAILED])
+    .transition(QUEUED, START, RUNNING)
+    .transition(RUNNING, COMPLETE, SUCCEEDED)
+    .transition(RUNNING, FAIL, FAILED)
+    .build().expect("valid raw state machine");
+let tuned = FastStateMachine::builder()
+    .state_count(4)
+    .event_count(3)
+    .initial_state(QUEUED)
+    .terminal_states(&[SUCCEEDED, FAILED])
+    .transition(QUEUED, START, RUNNING)
+    .transition(RUNNING, COMPLETE, SUCCEEDED)
+    .transition(RUNNING, FAIL, FAILED)
+    .cas_policy(FastCasPolicy::spin(8))
+    .build().expect("valid tuned state machine");
+
+let state = FastCasState::new(QUEUED);
+assert_eq!(machine.trigger(&state, START).expect("start"), RUNNING);
+let tuned_state = FastCasState::new(RUNNING);
+assert_eq!(tuned.trigger(&tuned_state, COMPLETE).expect("complete"), SUCCEEDED);
+assert_eq!(machine.transition_target(QUEUED, START), Some(RUNNING));
+assert_eq!(machine.state_count(), 4);
+assert_eq!(machine.event_count(), 3);
+assert!(machine.is_initial_state(QUEUED));
+assert!(machine.is_terminal_state(SUCCEEDED));
+assert_eq!(machine.cas_policy(), FAST_STATE_MACHINE_DEFAULT_CAS_POLICY);
+assert_eq!(tuned.cas_policy(), FastCasPolicy::spin(8));
+```
+
+```rust
+use qubit_state_machine::{DenseCode, TypedFastStateMachine, TypedFastStateMachineError};
+
+#[repr(u64)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Status { Pending, Running, Done }
+impl DenseCode for Status {
+    const VALUES: &'static [Self] = &[Self::Pending, Self::Running, Self::Done];
+    fn code(self) -> u64 { self as u64 }
+}
+
+#[repr(u64)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Event { Start, Complete }
+impl DenseCode for Event {
+    const VALUES: &'static [Self] = &[Self::Start, Self::Complete];
+    fn code(self) -> u64 { self as u64 }
+}
+
+let machine = TypedFastStateMachine::<Status, Event>::builder()
+    .initial_state(Status::Pending)
+    .terminal_state(Status::Done)
+    .transition(Status::Pending, Event::Start, Status::Running)
+    .transition(Status::Running, Event::Complete, Status::Done)
+    .build().expect("valid task lifecycle");
+let state = machine.create_state();
+assert_eq!(machine.trigger(&state, Event::Start).expect("start"), Status::Running);
+assert_eq!(machine.trigger(&state, Event::Complete).expect("complete"), Status::Done);
+assert!(matches!(
+    machine.trigger(&state, Event::Start),
+    Err(TypedFastStateMachineError::UnknownTransition { .. })
+));
+```
+"#]
+mod fast_profile_examples {}
+
+#[cfg(all(doctest, feature = "fast"))]
+#[doc = r#"
+The standard state machine and its optional atomic dependency are unavailable
+in a fast-only consumer.
+
+```compile_fail
+use qubit_state_machine::StateMachine;
+```
+
+```compile_fail
+use qubit_atomic::AtomicRef;
+```
+"#]
+mod fast_profile_feature_boundaries {}
+
 mod transition;
 
 pub use transition::Transition;
