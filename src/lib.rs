@@ -185,7 +185,7 @@ assert!(matches!(
 "#]
 mod fast_profile_examples {}
 
-#[cfg(all(doctest, feature = "fast"))]
+#[cfg(all(doctest, feature = "fast", not(feature = "standard")))]
 #[doc = r#"
 The standard state machine and its optional atomic dependency are unavailable
 in a fast-only consumer.
