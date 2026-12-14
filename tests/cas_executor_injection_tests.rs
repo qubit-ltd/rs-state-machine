@@ -10,12 +10,11 @@
 #![cfg(feature = "standard")]
 
 use std::sync::Barrier;
-use std::sync::atomic::AtomicUsize;
-use std::sync::atomic::Ordering;
 use std::thread;
 use std::time::Duration;
 
 use qubit_atomic::AtomicRef;
+use qubit_atomic::atomic::primitive::AtomicUsize;
 use qubit_cas::CasErrorKind;
 use qubit_cas::CasExecutor;
 use qubit_state_machine::StateMachine;
@@ -63,9 +62,11 @@ fn test_initial_precheck_precedes_zero_elapsed_budgets() {
             );
             assert_eq!(*state.load(), current, "failed triggers must preserve state");
             let callback_state = AtomicRef::from_value(current);
-            let mut callbacks = 0;
+            let callbacks = AtomicUsize::new(0);
             assert_eq!(
-                machine.trigger_with(&callback_state, event, |_, _| callbacks += 1),
+                machine.trigger_with(&callback_state, event, |_, _| {
+                    callbacks.seq_cst().fetch_inc();
+                }),
                 Err(expected),
                 "callback triggers must preserve precheck and budget error precedence",
             );
@@ -74,7 +75,11 @@ fn test_initial_precheck_precedes_zero_elapsed_budgets() {
                 current,
                 "failed callback triggers must preserve state",
             );
-            assert_eq!(callbacks, 0, "failed triggers must not invoke callbacks");
+            assert_eq!(
+                callbacks.load_seq_cst(),
+                0,
+                "failed triggers must not invoke callbacks",
+            );
         }
     }
 }
@@ -150,7 +155,7 @@ fn test_concurrent_self_transitions_only_invoke_callbacks_for_commits() {
                         .trigger_with(state, Event::Start, |old, next| {
                             assert_eq!(old, State::New, "self transitions must report the original state",);
                             assert_eq!(next, State::New, "self transitions must retain the same state",);
-                            callbacks.fetch_add(1, Ordering::SeqCst);
+                            callbacks.seq_cst().fetch_inc();
                         })
                         .is_ok()
                     {
@@ -167,7 +172,7 @@ fn test_concurrent_self_transitions_only_invoke_callbacks_for_commits() {
     });
     assert!(successes > 0, "at least one concurrent self transition must commit");
     assert_eq!(
-        callbacks.load(Ordering::SeqCst),
+        callbacks.load_seq_cst(),
         successes,
         "each successful commit must invoke exactly one callback",
     );

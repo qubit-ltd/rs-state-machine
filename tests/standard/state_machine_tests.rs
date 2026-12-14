@@ -10,11 +10,10 @@
 use std::sync::Arc;
 use std::sync::Barrier;
 use std::sync::Mutex;
-use std::sync::atomic::AtomicUsize;
-use std::sync::atomic::Ordering;
 use std::thread;
 
 use qubit_atomic::AtomicRef;
+use qubit_atomic::atomic::primitive::AtomicUsize;
 use qubit_cas::CasErrorKind;
 use qubit_cas::CasExecutor;
 use qubit_cas::CasStrategy;
@@ -213,11 +212,11 @@ fn test_try_trigger_with_skips_callback_on_failure() {
     let callback_count = AtomicUsize::new(0);
 
     let triggered = machine.try_trigger_with(&state, JobEvent::Finish, |_, _| {
-        callback_count.fetch_add(1, Ordering::SeqCst);
+        callback_count.seq_cst().fetch_inc();
     });
 
     assert!(!triggered);
-    assert_eq!(callback_count.load(Ordering::SeqCst), 0);
+    assert_eq!(callback_count.load_seq_cst(), 0);
 }
 
 #[test]
@@ -254,10 +253,10 @@ fn test_trigger_handles_competing_alternating_transitions() {
                 for _ in 0..MAX_OUTER_ATTEMPTS {
                     match machine.trigger_with(&state, JobEvent::Tick, |_, target| match target {
                         JobState::New => {
-                            new_targets.fetch_add(1, Ordering::SeqCst);
+                            new_targets.seq_cst().fetch_inc();
                         }
                         JobState::Running => {
-                            running_targets.fetch_add(1, Ordering::SeqCst);
+                            running_targets.seq_cst().fetch_inc();
                         }
                         _ => panic!("alternating transition produced an unexpected target"),
                     }) {
@@ -283,8 +282,8 @@ fn test_trigger_handles_competing_alternating_transitions() {
 
     let total_transitions = THREAD_COUNT * TRANSITIONS_PER_THREAD;
     assert_eq!(*state.load(), JobState::New);
-    assert_eq!(new_targets.load(Ordering::SeqCst), total_transitions / 2);
-    assert_eq!(running_targets.load(Ordering::SeqCst), total_transitions / 2);
+    assert_eq!(new_targets.load_seq_cst(), total_transitions / 2);
+    assert_eq!(running_targets.load_seq_cst(), total_transitions / 2);
 }
 
 #[cfg(feature = "standard")]
