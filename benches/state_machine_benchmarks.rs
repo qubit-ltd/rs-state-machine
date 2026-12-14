@@ -12,8 +12,6 @@
 use std::hint::black_box;
 use std::hint::spin_loop;
 use std::sync::Barrier;
-use std::sync::atomic::AtomicU64;
-use std::sync::atomic::Ordering;
 use std::thread::scope;
 use std::time::Duration;
 use std::time::Instant;
@@ -22,6 +20,7 @@ use criterion::BatchSize;
 use criterion::Criterion;
 use criterion::criterion_group;
 use criterion::criterion_main;
+use qubit_atomic::atomic::primitive::AtomicU64;
 #[cfg(feature = "standard")]
 use qubit_atomic::AtomicRef;
 #[cfg(feature = "fast")]
@@ -101,7 +100,7 @@ impl Driver for AtomicDriver {
     }
     #[inline]
     fn load(cell: &AtomicU64) -> u64 {
-        cell.load(Ordering::Acquire)
+        cell.load()
     }
     #[inline]
     fn lookup(&self, state: u64, event: u64) -> Option<u64> {
@@ -119,12 +118,9 @@ impl Driver for AtomicDriver {
     }
     fn apply(&self, cell: &AtomicU64, event: u64) -> Result<u64, Failure> {
         for _ in 0..16 {
-            let current = cell.load(Ordering::Acquire);
+            let current = cell.load();
             let target = self.lookup(current, event).ok_or(Failure::Rejected)?;
-            if cell
-                .compare_exchange(current, target, Ordering::AcqRel, Ordering::Acquire)
-                .is_ok()
-            {
+            if cell.compare_exchange(current, target).is_ok() {
                 return Ok(target);
             }
             spin_loop();
