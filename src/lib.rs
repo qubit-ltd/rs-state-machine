@@ -187,15 +187,10 @@ mod fast_profile_examples {}
 
 #[cfg(all(doctest, feature = "fast", not(feature = "standard")))]
 #[doc = r#"
-The standard state machine and its optional atomic dependency are unavailable
-in a fast-only consumer.
+The standard state machine is unavailable in a fast-only build.
 
 ```compile_fail
 use qubit_state_machine::StateMachine;
-```
-
-```compile_fail
-use qubit_atomic::AtomicRef;
 ```
 "#]
 mod fast_profile_feature_boundaries {}

@@ -2,7 +2,7 @@
 name = "qubit-state-machine"
 version = "0.11.6"
 edition = "2024"
-rust-version = "1.94"
+rust-version = "1.100.1"
 authors = ["Haixing Hu <starfish.hu@gmail.com>"]
 license = "Apache-2.0"
 repository = "https://github.com/qubit-ltd/rs-state-machine"
@@ -42,12 +42,13 @@ fast = ["dep:qubit-fast-cas"]
 [dependencies]
 thiserror = "^2.0"
 
-qubit-atomic = { version = "^0.17", optional = true }
-qubit-cas = { version = "^0.12", optional = true }
-qubit-fast-cas = { version = "^0.3", optional = true }
+qubit-atomic = { version = "0.19", path = "../rs-atomic", optional = true }
+qubit-cas = { version = "0.12.9", path = "../rs-cas", optional = true }
+qubit-fast-cas = { version = "0.4", path = "../rs-fast-cas", optional = true }
 
 [dev-dependencies]
 criterion = "^0.8"
+qubit-atomic = { version = "0.19", path = "../rs-atomic" }
 
 [[bench]]
 name = "state_machine_benchmarks"
