@@ -3,7 +3,7 @@
 [![Rust CI](https://github.com/qubit-ltd/rs-state-machine/actions/workflows/ci.yml/badge.svg)](https://github.com/qubit-ltd/rs-state-machine/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https://qubit-ltd.github.io/rs-state-machine/coverage-badge.json)](https://qubit-ltd.github.io/rs-state-machine/coverage/)
 [![Crates.io](https://img.shields.io/crates/v/qubit-state-machine.svg?color=blue)](https://crates.io/crates/qubit-state-machine)
-[![Rust](https://img.shields.io/badge/rust-1.94+-blue.svg?logo=rust)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/rust-1.100.1+-blue.svg?logo=rust)](https://www.rust-lang.org)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![English Document](https://img.shields.io/badge/Document-English-blue.svg)](README.md)
 
@@ -11,14 +11,26 @@
 
 ## 安装
 
+以下 registry 依赖示例要求对应版本已发布。使用本地 checkout 时，请将四个仓库放在同一目录层级，并使用带版本约束的路径依赖：
+
+```toml
+[dependencies]
+qubit-state-machine = { path = "../rs-state-machine", version = "0.11" }
+qubit-atomic = { path = "../rs-atomic", version = "0.19" }
+qubit-cas = { path = "../rs-cas", version = "0.12.9" }
+qubit-fast-cas = { path = "../rs-fast-cas", version = "0.4" }
+```
+
+同一项目其他位置对这些 package 的声明也应使用一致的来源（相同 registry 或相同本地 checkout 路径）。
+
 默认 feature 集同时包含标准版和 Fast 版。原子状态类型必须从其所属 crate
 直接导入：
 
 ```toml
 [dependencies]
 qubit-state-machine = "0.11"
-qubit-atomic = "0.17"
-qubit-fast-cas = "0.3"
+qubit-atomic = "0.19"
+qubit-fast-cas = "0.4"
 ```
 
 仅使用标准版：
@@ -26,7 +38,8 @@ qubit-fast-cas = "0.3"
 ```toml
 [dependencies]
 qubit-state-machine = { version = "0.11", default-features = false, features = ["standard"] }
-qubit-atomic = "0.17"
+qubit-atomic = "0.19"
+qubit-cas = "0.12.9"
 ```
 
 仅使用 Fast 版，并避免引入 `qubit-cas`：
@@ -34,7 +47,7 @@ qubit-atomic = "0.17"
 ```toml
 [dependencies]
 qubit-state-machine = { version = "0.11", default-features = false, features = ["fast"] }
-qubit-fast-cas = "0.3"
+qubit-fast-cas = "0.4"
 ```
 
 在 crate 根目录运行本地 CI 包装脚本：
@@ -276,7 +289,7 @@ CAS 只提交状态。结果发布及相关业务负载由调用方协调；状�
 
 ## Rust 版本
 
-本 crate 使用 Rust 2024 edition，要求 Rust 1.94 或更新版本。
+本 crate 使用 Rust 2024 edition，要求 Rust 1.100.1 或更新版本。
 
 ## 依赖项
 

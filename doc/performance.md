@@ -16,6 +16,11 @@ success throughput and total call throughput are different quantities. Same-valu
 Fast CAS and Standard `AtomicRef` identity updates are not interchangeable
 measurements.
 
+The current `atomic_baseline` measures the qubit-atomic 0.19 wrapper: an Acquire
+load and a strong CAS with AcqRel success ordering and Acquire failure ordering.
+Historical benchmark data continues to describe the implementation as it existed
+when sampled; do not reinterpret it using the current wrapper semantics.
+
 ## Reproduce selected scenarios
 
 From the crate root, run each command three separate times on an otherwise

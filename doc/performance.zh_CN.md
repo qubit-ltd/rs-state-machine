@@ -11,6 +11,10 @@ Standard 使用 16 次立即尝试且无时间预算；Fast 和 Typed Fast 使�
 独立运行。批量成功吞吐与总调用吞吐不是同一指标；Fast 的同值 CAS 与 Standard
 的 `AtomicRef` 身份更新也不能直接等价比较。
 
+当前 `atomic_baseline` 测量 qubit-atomic 0.19 包装器：Acquire load，以及
+成功序为 AcqRel、失败序为 Acquire 的强 CAS。历史基准数据仍按采样时的实现
+描述，不应根据当前包装器语义重新解释。
+
 ## 复现选定场景
 
 在 crate 根目录、机器尽量空闲时，分别运行以下命令三次。每个场景使用

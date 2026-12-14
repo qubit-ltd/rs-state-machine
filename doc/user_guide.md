@@ -36,12 +36,15 @@ The Standard-only setup keeps the dependency surface small:
 ```toml
 [dependencies]
 qubit-state-machine = { version = "0.11", default-features = false, features = ["standard"] }
-qubit-atomic = "0.17"
-qubit-cas = "0.12"
+qubit-atomic = "0.19"
+qubit-cas = "0.12.9"
 ```
 
-Use Rust 1.94 or newer. The default feature set enables both `standard` and
-`fast`.
+Use Rust 1.100.1 or newer. The registry dependency example requires matching
+published versions. For sibling local checkouts, use the paths and version
+constraints shown in the [README installation example](../README.md#installation).
+Other declarations for the same packages in this project should use consistent
+package sources. The default feature set enables both `standard` and `fast`.
 
 ## Core Workflow
 

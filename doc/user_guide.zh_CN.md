@@ -31,11 +31,14 @@ Fast 版把连续的 `u64` 编码存放在 `qubit_fast_cas::FastCasState` 中；
 ```toml
 [dependencies]
 qubit-state-machine = { version = "0.11", default-features = false, features = ["standard"] }
-qubit-atomic = "0.17"
-qubit-cas = "0.12"
+qubit-atomic = "0.19"
+qubit-cas = "0.12.9"
 ```
 
-项目要求 Rust 1.94 或更新版本。默认 feature 集同时启用 `standard` 和 `fast`。
+项目要求 Rust 1.100.1 或更新版本。Registry 依赖示例要求对应版本已发布。
+本地同级 checkout 的路径和版本约束见[README 安装示例](../README.zh_CN.md#安装)；
+同一项目中相同 package 的其他声明应使用一致的来源。默认 feature 集同时启用
+`standard` 和 `fast`。
 
 ## 核心工作流
 

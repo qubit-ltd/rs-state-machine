@@ -3,7 +3,7 @@
 [![Rust CI](https://github.com/qubit-ltd/rs-state-machine/actions/workflows/ci.yml/badge.svg)](https://github.com/qubit-ltd/rs-state-machine/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https://qubit-ltd.github.io/rs-state-machine/coverage-badge.json)](https://qubit-ltd.github.io/rs-state-machine/coverage/)
 [![Crates.io](https://img.shields.io/crates/v/qubit-state-machine.svg?color=blue)](https://crates.io/crates/qubit-state-machine)
-[![Rust](https://img.shields.io/badge/rust-1.94+-blue.svg?logo=rust)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/rust-1.100.1+-blue.svg?logo=rust)](https://www.rust-lang.org)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![中文文档](https://img.shields.io/badge/文档-中文版-blue.svg)](README.zh_CN.md)
 
@@ -11,14 +11,26 @@
 
 ## Installation
 
+Registry dependency snippets below require the matching published crate versions. For a local checkout, put the four repositories at the same directory level and use path dependencies with matching version constraints:
+
+```toml
+[dependencies]
+qubit-state-machine = { path = "../rs-state-machine", version = "0.11" }
+qubit-atomic = { path = "../rs-atomic", version = "0.19" }
+qubit-cas = { path = "../rs-cas", version = "0.12.9" }
+qubit-fast-cas = { path = "../rs-fast-cas", version = "0.4" }
+```
+
+Other declarations for these packages elsewhere in the same project should use consistent package sources (the same registry or the same local checkout paths).
+
 The default feature set includes both implementations. Import atomic state
 types from their owning crates:
 
 ```toml
 [dependencies]
 qubit-state-machine = "0.11"
-qubit-atomic = "0.17"
-qubit-fast-cas = "0.3"
+qubit-atomic = "0.19"
+qubit-fast-cas = "0.4"
 ```
 
 Use only the standard implementation:
@@ -26,7 +38,8 @@ Use only the standard implementation:
 ```toml
 [dependencies]
 qubit-state-machine = { version = "0.11", default-features = false, features = ["standard"] }
-qubit-atomic = "0.17"
+qubit-atomic = "0.19"
+qubit-cas = "0.12.9"
 ```
 
 Use only the Fast implementation without pulling in `qubit-cas`:
@@ -34,7 +47,7 @@ Use only the Fast implementation without pulling in `qubit-cas`:
 ```toml
 [dependencies]
 qubit-state-machine = { version = "0.11", default-features = false, features = ["fast"] }
-qubit-fast-cas = "0.3"
+qubit-fast-cas = "0.4"
 ```
 
 Run the local CI wrapper from the crate root:
@@ -282,7 +295,7 @@ contains the complete public API documentation.
 
 ## Rust Version
 
-This crate uses Rust 2024 edition and requires Rust 1.94 or newer.
+This crate uses Rust 2024 edition and requires Rust 1.100.1 or newer.
 
 ## Dependencies
 
