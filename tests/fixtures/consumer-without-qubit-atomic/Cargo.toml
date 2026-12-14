@@ -4,5 +4,10 @@ version = "0.0.0"
 edition = "2024"
 publish = false
 
+[features]
+default = ["standard"]
+standard = ["qubit-state-machine/standard"]
+fast = ["qubit-state-machine/fast"]
+
 [dependencies]
-qubit-state-machine = { path = "../../..", default-features = false, features = ["standard"] }
+qubit-state-machine = { path = "../../..", default-features = false }
