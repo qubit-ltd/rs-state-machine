@@ -47,9 +47,7 @@ dependencies = [
 
 [[package]]
 name = "qubit-atomic"
-version = "0.17.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ec55fbb2716b6aff73c05d8da5f0173fd0df0f6d172654cd763ee494b2fee475"
+version = "0.19.0"
 dependencies = [
  "arc-swap",
  "portable-atomic",
@@ -67,9 +65,7 @@ dependencies = [
 
 [[package]]
 name = "qubit-cas"
-version = "0.12.8"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9919b45674872bd8a4d2ba0f46d33492a275a17330abc1fe9a7668254bd577d1"
+version = "0.12.9"
 dependencies = [
  "qubit-atomic",
  "qubit-error",
@@ -103,6 +99,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b9243b56ed9b86955b17a157febab25dff047f26d76f697118c4849ae30c7e3f"
 
 [[package]]
+name = "qubit-fast-cas"
+version = "0.4.0"
+dependencies = [
+ "qubit-atomic",
+]
+
+[[package]]
 name = "qubit-function"
 version = "0.18.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -126,6 +129,7 @@ version = "0.11.6"
 dependencies = [
  "qubit-atomic",
  "qubit-cas",
+ "qubit-fast-cas",
  "thiserror",
 ]
 

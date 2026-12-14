@@ -107,9 +107,7 @@ dependencies = [
 
 [[package]]
 name = "qubit-atomic"
-version = "0.17.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b4b81fd24e2179ee885b78b672aacc27c9f62f41092ef1b258048d9743efe246"
+version = "0.19.0"
 dependencies = [
  "arc-swap",
  "portable-atomic",
@@ -127,9 +125,7 @@ dependencies = [
 
 [[package]]
 name = "qubit-cas"
-version = "0.12.8"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9919b45674872bd8a4d2ba0f46d33492a275a17330abc1fe9a7668254bd577d1"
+version = "0.12.9"
 dependencies = [
  "qubit-atomic",
  "qubit-error",
@@ -164,9 +160,10 @@ checksum = "cbbd27d986e0818fd95ee991f5d3c457f8e83afda272a415bf855cab63064c1d"
 
 [[package]]
 name = "qubit-fast-cas"
-version = "0.3.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f9d0addbf59ca007f40e3adf0d9faef30b946f42bfb0a59b1b4276920a0bfa54"
+version = "0.4.0"
+dependencies = [
+ "qubit-atomic",
+]
 
 [[package]]
 name = "qubit-function"
@@ -189,8 +186,6 @@ dependencies = [
 [[package]]
 name = "qubit-state-machine"
 version = "0.11.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "64ca13c0958dd6cb8e8c5ad5f1af7434f200c92c3199f3d45fc290a5a8eb7e27"
 dependencies = [
  "qubit-atomic",
  "qubit-cas",
