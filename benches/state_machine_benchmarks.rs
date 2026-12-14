@@ -20,9 +20,9 @@ use criterion::BatchSize;
 use criterion::Criterion;
 use criterion::criterion_group;
 use criterion::criterion_main;
-use qubit_atomic::atomic::primitive::AtomicU64;
 #[cfg(feature = "standard")]
 use qubit_atomic::AtomicRef;
+use qubit_atomic::atomic::primitive::AtomicU64;
 #[cfg(feature = "fast")]
 use qubit_fast_cas::FastCasState;
 #[cfg(feature = "fast")]
@@ -339,7 +339,8 @@ impl Driver for StateMachine<u64, u64> {
     fn apply(&self, cell: &Self::Cell, event: u64) -> Result<u64, Failure> {
         self.trigger(cell, event).map_err(|error| match error {
             StateMachineError::UnknownTransition { .. } => Failure::Rejected,
-            // Preserve all terminal CAS failures as failures, never as business rejection.
+            // Preserve all terminal CAS failures as failures, never as business
+            // rejection.
             StateMachineError::CasFailure { .. } => Failure::Conflict,
             StateMachineError::UnknownState { .. } => Failure::Unexpected,
         })

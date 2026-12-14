@@ -73,7 +73,9 @@ fn definition(data: &[u8]) -> Option<Definition> {
         )
     };
     let transitions = data[offset..]
-        .chunks_exact(3)
+        .as_chunks::<3>()
+        .0
+        .iter()
         .map(|triple| {
             (
                 u64::from(triple[0]) % (state_count + 2),
@@ -191,7 +193,8 @@ pub fn run_fast_builder(data: &[u8]) -> BuilderOutcome {
     }
     let unchanged_state = machine.create_state();
     for event in 0..event_count + 2 {
-        // Each probe starts at the real initial state instead of bypassing the machine.
+        // Each probe starts at the real initial state instead of bypassing the
+        // machine.
         let probe_state = machine.create_state();
         let expected = model.get(&(initial_state, event)).copied();
         let mut callbacks = Vec::new();
@@ -311,7 +314,8 @@ pub fn run_standard_builder(data: &[u8]) -> BuilderOutcome {
     }
     let unchanged_state = machine.create_state();
     for event in 0..event_count + 2 {
-        // Each probe starts at the real initial state instead of bypassing the machine.
+        // Each probe starts at the real initial state instead of bypassing the
+        // machine.
         let probe_state = machine.create_state();
         let expected = model.get(&(initial_state, event)).copied();
         let mut callbacks = Vec::new();

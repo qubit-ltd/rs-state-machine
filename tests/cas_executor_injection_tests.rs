@@ -75,11 +75,7 @@ fn test_initial_precheck_precedes_zero_elapsed_budgets() {
                 current,
                 "failed callback triggers must preserve state",
             );
-            assert_eq!(
-                callbacks.load_seq_cst(),
-                0,
-                "failed triggers must not invoke callbacks",
-            );
+            assert_eq!(callbacks.load_seq_cst(), 0, "failed triggers must not invoke callbacks",);
         }
     }
 }

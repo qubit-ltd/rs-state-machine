@@ -41,7 +41,8 @@ fn test_extended_builder_initial_terminal_and_order() {
         #[cfg(feature = "standard")]
         assert_eq!(support::run_standard_builder(&valid), expected);
 
-        // Initial state 1 is terminal and has a self-loop, so construction must fail.
+        // Initial state 1 is terminal and has a self-loop, so construction must
+        // fail.
         let outgoing = [0xff, 1, 0, 1, 2, 0, order, 1, 0, 1];
         #[cfg(feature = "fast")]
         assert_eq!(support::run_fast_builder(&outgoing), support::BuilderOutcome::Rejected);
