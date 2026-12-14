@@ -10,10 +10,9 @@
 use std::sync::Arc;
 use std::sync::Barrier;
 use std::sync::Mutex;
-use std::sync::atomic::AtomicUsize;
-use std::sync::atomic::Ordering;
 use std::thread;
 
+use qubit_atomic::atomic::primitive::AtomicUsize;
 use qubit_fast_cas::FastCasPolicy;
 use qubit_fast_cas::FastCasState;
 use qubit_state_machine::FAST_STATE_MACHINE_DEFAULT_CAS_POLICY;
@@ -161,17 +160,17 @@ fn test_try_trigger_with_calls_callback_only_on_success() {
     let callback_count = AtomicUsize::new(0);
 
     let matched = machine.try_trigger_with(&state, COMPLETE, |_, _| {
-        callback_count.fetch_add(1, Ordering::SeqCst);
+        callback_count.seq_cst().fetch_inc();
     });
     assert!(!matched);
-    assert_eq!(callback_count.load(Ordering::SeqCst), 0);
+    assert_eq!(callback_count.load_seq_cst(), 0);
     assert_eq!(state.load(), QUEUED);
 
     let matched = machine.try_trigger_with(&state, START, |_, _| {
-        callback_count.fetch_add(1, Ordering::SeqCst);
+        callback_count.seq_cst().fetch_inc();
     });
     assert!(matched);
-    assert_eq!(callback_count.load(Ordering::SeqCst), 1);
+    assert_eq!(callback_count.load_seq_cst(), 1);
     assert_eq!(state.load(), RUNNING);
 }
 
@@ -253,9 +252,9 @@ fn test_machine_handles_competing_alternating_transitions() {
                 for _ in 0..MAX_OUTER_ATTEMPTS {
                     match machine.trigger_with(&state, 0, |_, target| {
                         if target == 0 {
-                            zero_targets.fetch_add(1, Ordering::SeqCst);
+                            zero_targets.seq_cst().fetch_inc();
                         } else {
-                            one_targets.fetch_add(1, Ordering::SeqCst);
+                            one_targets.seq_cst().fetch_inc();
                         }
                     }) {
                         Ok(_) => {
@@ -280,8 +279,8 @@ fn test_machine_handles_competing_alternating_transitions() {
 
     let total_transitions = THREAD_COUNT * TRANSITIONS_PER_THREAD;
     assert_eq!(state.load(), 0);
-    assert_eq!(zero_targets.load(Ordering::SeqCst), total_transitions / 2);
-    assert_eq!(one_targets.load(Ordering::SeqCst), total_transitions / 2);
+    assert_eq!(zero_targets.load_seq_cst(), total_transitions / 2);
+    assert_eq!(one_targets.load_seq_cst(), total_transitions / 2);
 }
 
 #[test]
