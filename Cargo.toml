@@ -42,13 +42,13 @@ fast = ["dep:qubit-fast-cas"]
 [dependencies]
 thiserror = "^2.0"
 
-qubit-atomic = { version = "0.19", path = "../rs-atomic", optional = true }
-qubit-cas = { version = "0.12.9", path = "../rs-cas", optional = true }
-qubit-fast-cas = { version = "0.4", path = "../rs-fast-cas", optional = true }
+qubit-atomic = { version = "0.19", optional = true }
+qubit-cas = { version = "^0.13", path = "../rs-cas", optional = true }
+qubit-fast-cas = { version = "0.4", optional = true }
 
 [dev-dependencies]
 criterion = "^0.8"
-qubit-atomic = { version = "0.19", path = "../rs-atomic" }
+qubit-atomic = "0.19"
 
 [[bench]]
 name = "state_machine_benchmarks"
