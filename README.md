@@ -15,7 +15,7 @@ Registry dependency snippets below require the matching published crate versions
 
 ```toml
 [dependencies]
-qubit-state-machine = { path = "../rs-state-machine", version = "0.11" }
+qubit-state-machine = { path = "../rs-state-machine", version = "0.12" }
 qubit-atomic = { path = "../rs-atomic", version = "0.19" }
 qubit-cas = { path = "../rs-cas", version = "0.12.9" }
 qubit-fast-cas = { path = "../rs-fast-cas", version = "0.4" }
@@ -28,7 +28,7 @@ types from their owning crates:
 
 ```toml
 [dependencies]
-qubit-state-machine = "0.11"
+qubit-state-machine = "0.12"
 qubit-atomic = "0.19"
 qubit-fast-cas = "0.4"
 ```
@@ -37,7 +37,7 @@ Use only the standard implementation:
 
 ```toml
 [dependencies]
-qubit-state-machine = { version = "0.11", default-features = false, features = ["standard"] }
+qubit-state-machine = { version = "0.12", default-features = false, features = ["standard"] }
 qubit-atomic = "0.19"
 qubit-cas = "0.12.9"
 ```
@@ -46,7 +46,7 @@ Use only the Fast implementation without pulling in `qubit-cas`:
 
 ```toml
 [dependencies]
-qubit-state-machine = { version = "0.11", default-features = false, features = ["fast"] }
+qubit-state-machine = { version = "0.12", default-features = false, features = ["fast"] }
 qubit-fast-cas = "0.4"
 ```
 

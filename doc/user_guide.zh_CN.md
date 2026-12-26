@@ -30,7 +30,7 @@ Fast 版把连续的 `u64` 编码存放在 `qubit_fast_cas::FastCasState` 中；
 
 ```toml
 [dependencies]
-qubit-state-machine = { version = "0.11", default-features = false, features = ["standard"] }
+qubit-state-machine = { version = "0.12", default-features = false, features = ["standard"] }
 qubit-atomic = "0.19"
 qubit-cas = "0.12.9"
 ```
@@ -104,7 +104,7 @@ Fast 构建器按 `state_count * event_count` 分配转换表，默认上限为 
 
 ```toml
 [dependencies]
-qubit-state-machine = { version = "0.11", default-features = false, features = ["fast"] }
+qubit-state-machine = { version = "0.12", default-features = false, features = ["fast"] }
 ```
 
 固定的任务生命周期可以让状态和事件分别使用独立类型。`build` 会校验稠密编码表，
