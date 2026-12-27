@@ -105,12 +105,9 @@ checksum = "9a775445f880271def2e29460bd8b3f20077bf5b907c3eb0ec9ba1096736bd3c"
 
 [[package]]
 name = "qubit-fast-cas"
-version = "0.4.2"
+version = "0.3.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ef93fd01631ccefb64373be99ae2bc7c6f995f0b41265e1240fdc12bf630c848"
-dependencies = [
- "qubit-atomic",
-]
+checksum = "9d7cb9dbe4a6da7866b523f6230cdcff585449f309086ea0beb1b0f7ab932651"
 
 [[package]]
 name = "qubit-function"
