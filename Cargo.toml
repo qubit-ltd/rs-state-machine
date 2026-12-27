@@ -44,7 +44,7 @@ thiserror = "^2.0"
 
 qubit-atomic = { version = "0.19", optional = true }
 qubit-cas = { version = "^0.13", path = "../rs-cas", optional = true }
-qubit-fast-cas = { version = "0.4", optional = true }
+qubit-fast-cas = { version = "^0.3.6", optional = true }
 
 [dev-dependencies]
 criterion = "^0.8"
