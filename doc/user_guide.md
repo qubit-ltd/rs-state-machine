@@ -35,7 +35,7 @@ The Standard-only setup keeps the dependency surface small:
 
 ```toml
 [dependencies]
-qubit-state-machine = { version = "0.12", default-features = false, features = ["standard"] }
+qubit-state-machine = { version = "^0.13", default-features = false, features = ["standard"] }
 qubit-atomic = "0.19"
 qubit-cas = "0.12.9"
 ```
@@ -119,7 +119,7 @@ enable both `standard` and `fast` and keep the Standard example's direct
 
 ```toml
 [dependencies]
-qubit-state-machine = { version = "0.12", default-features = false, features = ["fast"] }
+qubit-state-machine = { version = "^0.13", default-features = false, features = ["fast"] }
 ```
 
 For a fixed task lifecycle, give states and events separate types. The machine

@@ -1,6 +1,6 @@
 [package]
 name = "qubit-state-machine"
-version = "0.12.1"
+version = "0.13.0"
 edition = "2024"
 rust-version = "1.100.1"
 authors = ["Haixing Hu <starfish.hu@gmail.com>"]
@@ -42,7 +42,7 @@ fast = ["dep:qubit-fast-cas"]
 thiserror = "^2.0"
 
 qubit-atomic = { version = "^0.19", optional = true }
-qubit-cas = { version = "^0.13", optional = true }
+qubit-cas = { version = "^0.14", optional = true }
 qubit-fast-cas = { version = "^0.4", optional = true }
 
 [dev-dependencies]

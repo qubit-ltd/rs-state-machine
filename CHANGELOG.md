@@ -7,6 +7,12 @@
 - Clarified graph diagnostic ordering and equality semantics in Rustdoc, with a
   sorted comparison example. (current revision)
 
+## 0.13.0
+
+### Changed
+
+- Bumped the package version to 0.13.0.
+
 ## 0.11.3
 
 ### Changed
